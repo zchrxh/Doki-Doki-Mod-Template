@@ -50,13 +50,13 @@ define config.autoreload = (".vscode" not in os.listdir(config.basedir))
 define _dismiss_pause = config.developer
 
 # Character Objects
+define template_character = Character(what_prefix="\"", what_suffix="\"", dynamic=True, ctc="ctc", ctc_position="fixed")
 define narrator = Character(ctc="ctc", ctc_position="fixed")
-define mc = DynamicCharacter('player', what_prefix='"', what_suffix='"', ctc="ctc", ctc_position="fixed")
-define s = DynamicCharacter('s_name', image='sayori', what_prefix='"', what_suffix='"', ctc="ctc", ctc_position="fixed")
-define m = DynamicCharacter('m_name', image='monika', what_prefix='"', what_suffix='"', ctc="ctc", ctc_position="fixed")
-define n = DynamicCharacter('n_name', image='natsuki', what_prefix='"', what_suffix='"', ctc="ctc", ctc_position="fixed")
-define y = DynamicCharacter('y_name', image='yuri', what_prefix='"', what_suffix='"', ctc="ctc", ctc_position="fixed")
-define ny = Character('Nat & Yuri', what_prefix='"', what_suffix='"', ctc="ctc", ctc_position="fixed")
+define mc = Character("player", template_character)
+define s = Character("s_name", template_character, image="sayori")
+define m = Character("m_name", template_character, image="monika")
+define n = Character("n_name", template_character, image="natsuki")
+define y = Character("y_name", template_character, image="yuri")
 
 # Default Persistent & Local Variables
 default persistent.playername = ""
