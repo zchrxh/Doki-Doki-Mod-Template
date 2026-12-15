@@ -318,18 +318,13 @@ style choice_button_text is default:
     properties gui.button_text_properties("choice_button")
     outlines []
 
-
 init python:
-    def RigMouse(x=640, y=345):
+    def RigMouse(x, y):
         currentpos = renpy.get_mouse_pos()
         if currentpos[1] < y:
             renpy.display.draw.set_mouse_pos((currentpos[0] * 9 + x) / 10.0, (currentpos[1] * 9 + y) / 10.0)
 
-
-
-
 define config.narrator_menu = True
-
 
 style choice_vbox is vbox
 style choice_button is button
@@ -432,10 +427,7 @@ screen navigation():
 
             if main_menu:
 
-                if persistent.playthrough == 1:
-                    textbutton _("ŔŗñĮ¼»ŧþŀÂŻŕěōì«") action If(persistent.playername, true=Start(), false=Show(screen="name_input", message="Please enter your name", ok_action=Function(FinishEnterName)))
-                else:
-                    textbutton _("New Game") action If(persistent.playername, true=Start(), false=Show(screen="name_input", message="Please enter your name", ok_action=Function(FinishEnterName)))
+                textbutton _("New Game") action If(persistent.playername, true=Start(), false=Show(screen="name_input", message="Please enter your name", ok_action=Function(FinishEnterName)))
 
             else:
 
@@ -450,10 +442,7 @@ screen navigation():
                 textbutton _("End Replay") action EndReplay(confirm=True)
 
             elif not main_menu:
-                if persistent.playthrough != 3:
-                    textbutton _("Main Menu") action MainMenu()
-                else:
-                    textbutton _("Main Menu") action NullAction()
+                textbutton _("Main Menu") action MainMenu()
 
             textbutton _("Settings") action [ShowMenu("preferences"), SensitiveIf(renpy.get_screen("preferences") == None)]
 
@@ -467,8 +456,6 @@ screen navigation():
 
 
                 textbutton _("Quit") action Quit(confirm=not main_menu)
-        else:
-            timer 1.75 action Start("autoload_yurikill")
 
 
 style navigation_button is gui_button
@@ -488,57 +475,37 @@ style navigation_button_text:
     hover_outlines [(4, "#fac", 0, 0), (2, "#fac", 2, 2)]
     insensitive_outlines [(4, "#fce", 0, 0), (2, "#fce", 2, 2)]
 
-
-
-
-
-
-
-
 screen main_menu():
     tag menu
 
-
-
     style_prefix "main_menu"
 
-    if persistent.ghost_menu:
-        add "white"
-        add "menu_art_y_ghost"
-        add "menu_art_n_ghost"
-    else:
-        add "menu_bg"
-        add "menu_art_y"
-        add "menu_art_n"
-        frame
+    add "menu_bg"
+    add "menu_art_y"
+    add "menu_art_n"
+    add "menu_art_s"
+    add "menu_art_m"
 
-        use navigation
+    frame
 
-    if not persistent.ghost_menu:
-        add "menu_particles"
-        add "menu_particles"
-        add "menu_particles"
-        add "menu_logo"
-    if persistent.ghost_menu:
-        add "menu_art_s_ghost"
-        add "menu_art_m_ghost"
-    else:
-        if persistent.playthrough == 1 or persistent.playthrough == 2:
-            add "menu_art_s_glitch"
-        else:
-            add "menu_art_s"
-        add "menu_particles"
-        if persistent.playthrough != 4:
-            add "menu_art_m"
-        if gui.show_name:
-            vbox:
-                if config.name:
-                    text "[config.name!t]":
-                        style "main_menu_title"
-                if config.version:
-                    text "[config.version]":
-                        style "main_menu_version"
-        add "menu_fade"
+    use navigation
+
+    add "menu_particles"
+    add "menu_particles"
+    add "menu_particles"
+    add "menu_logo"
+    add "menu_particles"
+
+    if gui.show_name:
+        vbox:
+            if config.name:
+                text "[config.name!t]":
+                    style "main_menu_title"
+            if config.version:
+                text "[config.version]":
+                    style "main_menu_version"
+
+    add "menu_fade"
 
     key "K_ESCAPE" action Quit(confirm=False)
 
@@ -573,21 +540,6 @@ style main_menu_text:
 
 style main_menu_title:
     size gui.title_text_size
-
-
-
-
-
-
-
-
-
-
-
-screen game_menu_m():
-    $ persistent.menu_bg_m = True
-    add "gui/menu_bg_m.png"
-    timer 0.3 action Hide("game_menu_m")
 
 screen game_menu(title, scroll=None):
 
@@ -644,9 +596,6 @@ screen game_menu(title, scroll=None):
                 transclude
 
     use navigation
-
-    if not main_menu and persistent.playthrough == 2 and not persistent.menu_bg_m and renpy.random.randint(0, 49) == 0:
-        on "show" action Show("game_menu_m")
 
     textbutton _("Return"):
         style "return_button"
@@ -782,14 +731,7 @@ default persistent.deleted_saves = False
 
 init python:
     def FileActionMod(name, page=None, **kwargs):
-        if persistent.playthrough == 1 and not persistent.deleted_saves and renpy.current_screen().screen_name[0] == "load" and FileLoadable(name):
-            return Show(screen="dialog", message="File error: \"characters/sayori.chr\"\n\nThe file is missing or corrupt.",
-                ok_action=Show(screen="dialog", message="The save file is corrupt. Starting a new game.", ok_action=Function(renpy.full_restart, label="start")))
-        elif persistent.playthrough == 3 and renpy.current_screen().screen_name[0] == "save":
-            return Show(screen="dialog", message="There's no point in saving anymore.\nDon't worry, I'm not going anywhere.", ok_action=Hide("dialog"))
-        else:
-            return FileAction(name)
-
+        return FileAction(name)
 
 screen file_slots(title):
 

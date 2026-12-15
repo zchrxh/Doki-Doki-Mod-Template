@@ -41,21 +41,6 @@ init python:
                     except: open(config.basedir + "/characters/" + name, "wb").write(renpy.file(name).read())
         except: pass
 
-    # In DDLC, this was used to restore the correct characters
-    # for the correct act. It would start by restoring all
-    # characters, then deleting the characters based on
-    # which act the player was in.
-    def restore_relevant_characters():
-        restore_all_characters()
-        if persistent.playthrough == 1 or persistent.playthrough == 2:
-            delete_character("sayori")
-        elif persistent.playthrough == 3:
-            delete_character("sayori")
-            delete_character("natsuki")
-            delete_character("yuri")
-        elif persistent.playthrough == 4:
-            delete_character("monika")
-
     # Pause. Use this instead of the regular Ren'Py pause.
     def pause(time=None):
         global _windows_hidden

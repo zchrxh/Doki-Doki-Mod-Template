@@ -690,6 +690,8 @@ style monika_text:
     color "#000"
     outlines []
 
+default currentpos = 0
+
 label showpoem(poem=None, music=True, track=None, revert_music=True, img=None, where=i11, paper=None):
     if poem == None:
         return

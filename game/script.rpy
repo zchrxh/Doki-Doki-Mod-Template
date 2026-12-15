@@ -24,7 +24,6 @@ label start:
     # These determine some quick preferences during the game.
     $ quick_menu = True                 # Whether or not the player is allowed to open the pause menu or use the textbox buttons.
     $ style.say_dialogue = style.normal # What dialogue type character's will write in (normal, glitchy, or broken)
-    $ in_sayori_kill = None             # Whether or not the player is in Sayori's death scene (unused, safe to delete)
     $ allow_skipping = True             # Whether or not the player is allowed to skip dialogue (save file)
     $ config.allow_skipping = True      # Whether or not the player is allowed to skip dialogue (global, until game restart)
     # When disallowing skipping during the game, make sure to set both 'allow_skipping' and 'config.allow_skipping' to False.

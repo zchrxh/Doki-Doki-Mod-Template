@@ -279,35 +279,6 @@ label splashscreen:
         pause 1.0
         scene white
 
-
-    python:
-        s_kill_early = None
-        if persistent.playthrough == 0:
-            try: renpy.file("../characters/sayori.chr")
-            except: s_kill_early = True
-        if not s_kill_early:
-            if persistent.playthrough <= 2 and persistent.playthrough != 0:
-                restore_character("monika")
-            if persistent.playthrough <= 1 or persistent.playthrough == 4:
-                restore_character("natsuki")
-                restore_character("yuri")
-            if persistent.playthrough == 4:
-                restore_character("sayori")
-
-    # In DDLC, three special poems are selected at random
-    # when the game starts up for the very first time.
-    # These special poems appear after every chapter of act 2.
-    if not persistent.special_poems:
-        python hide:
-            persistent.special_poems = [0,0,0]
-            a = range(1,12)
-            for i in range(3):
-                b = renpy.random.choice(a)
-                persistent.special_poems[i] = b
-                a.remove(b)
-
-    $ basedir = config.basedir.replace('\\', '/')
-
     # Jump to the auto-load label if there is one present.
     if persistent.autoload:
         jump autoload
@@ -315,99 +286,19 @@ label splashscreen:
     # Disallow skipping.
     $ config.allow_skipping = False
 
-    # Ghost Menu
-    #
-    # Appears in DDLC as a 1 in 64 chance to show when
-    # starting up the game during act 2. Can only occur
-    # once in every playthrough.
-    #
-    # Uncomment the lines below if you'd like to use it.
-
-    # if persistent.playthrough == 2 and not persistent.seen_ghost_menu and renpy.random.randint(0, 63) == 0:
-    #     show black
-    #     $ config.main_menu_music = audio.ghostmenu
-    #     $ persistent.seen_ghost_menu = True
-    #     $ persistent.ghost_menu = True
-    #     $ renpy.music.play(config.main_menu_music)
-    #     $ pause(1.0)
-    #     show end with dissolve_cg
-    #     $ pause(3.0)
-    #     $ config.allow_skipping = True
-    #     return
-
-
-    # Sayori's Early Death Ending
-    #
-    # Appears in DDLC if the player deletes Sayori's character file
-    # before starting up the game during act 1, or by deleting
-    # Monika's character file before starting a new game in act 1.
-    #
-    # Uncomment the lines below if you'd like to use it.
-
-    # if s_kill_early:
-    #     show black
-    #     play music "bgm/s_kill_early.ogg"
-    #     $ pause(1.0)
-    #     show end with dissolve_cg
-    #     $ pause(3.0)
-    #     scene white
-    #     show expression "images/cg/s_kill_early.png":
-    #         yalign -0.05
-    #         xalign 0.25
-    #         dizzy(1.0, 4.0, subpixel=False)
-    #     show white as w2:
-    #         choice:
-    #             ease 0.25 alpha 0.1
-    #         choice:
-    #             ease 0.25 alpha 0.125
-    #         choice:
-    #             ease 0.25 alpha 0.15
-    #         choice:
-    #             ease 0.25 alpha 0.175
-    #         choice:
-    #             ease 0.25 alpha 0.2
-    #         choice:
-    #             ease 0.25 alpha 0.225
-    #         choice:
-    #             ease 0.25 alpha 0.25
-    #         choice:
-    #             ease 0.25 alpha 0.275
-    #         choice:
-    #             ease 0.25 alpha 0.3
-    #         pass
-    #         choice:
-    #             pass
-    #         choice:
-    #             0.25
-    #         choice:
-    #             0.5
-    #         choice:
-    #             0.75
-    #         repeat
-    #     show noise:
-    #         alpha 0.1
-    #     with Dissolve(1.0)
-    #     show expression Text("Now everyone can be happy.", style="sayori_text"):
-    #         xalign 0.8
-    #         yalign 0.5
-    #         alpha 0.0
-    #         600
-    #         linear 60 alpha 0.5
-    #     pause
-    #     $ renpy.quit()
-
-
     show white
-    $ persistent.ghost_menu = False
     $ splash_message = splash_message_default
-    $ config.main_menu_music = audio.t1
     $ renpy.music.play(config.main_menu_music)
     $ starttime = datetime.datetime.now()
     show intro with Dissolve(0.5, alpha=True)
     $ pause(3.0 - (datetime.datetime.now() - starttime).total_seconds())
     hide intro with Dissolve(max(0, 3.5 - (datetime.datetime.now() - starttime).total_seconds()), alpha=True)
-    if persistent.playthrough == 2 and renpy.random.randint(0, 3) == 0:
-        $ splash_message = renpy.random.choice(splash_messages)
+
+    # A one in four chance to show a random special splash message (defined at the top of the script).
+    # Commented out by default, since this normally only happens during act 2.
+    # if renpy.random.randint(0, 3) == 0:
+    #     $ splash_message = renpy.random.choice(splash_messages)
+
     show splash_warning "[splash_message]" with Dissolve(max(0, 4.0 - (datetime.datetime.now() - starttime).total_seconds()), alpha=True)
     $ pause(6.0 - (datetime.datetime.now() - starttime).total_seconds())
     hide splash_warning with Dissolve(max(0, 6.5 - (datetime.datetime.now() - starttime).total_seconds()), alpha=True)
@@ -416,37 +307,11 @@ label splashscreen:
     return
 
 label after_load:
-    if persistent.playthrough == 0:
-        $ restore_all_characters()
     $ config.allow_skipping = allow_skipping
     $ _dismiss_pause = config.developer
-    $ persistent.ghost_menu = False
     $ style.say_dialogue = style.normal
 
-    if persistent.yuri_kill > 0 and persistent.autoload == "yuri_kill_2":
-        if persistent.yuri_kill >= 1380:
-            $ persistent.yuri_kill = 1440
-        elif persistent.yuri_kill >= 1180:
-            $ persistent.yuri_kill = 1380
-        elif persistent.yuri_kill >= 1120:
-            $ persistent.yuri_kill = 1180
-        elif persistent.yuri_kill >= 920:
-            $ persistent.yuri_kill = 1120
-        elif persistent.yuri_kill >= 720:
-            $ persistent.yuri_kill = 920
-        elif persistent.yuri_kill >= 660:
-            $ persistent.yuri_kill = 720
-        elif persistent.yuri_kill >= 460:
-            $ persistent.yuri_kill = 660
-        elif persistent.yuri_kill >= 260:
-            $ persistent.yuri_kill = 460
-        elif persistent.yuri_kill >= 200:
-            $ persistent.yuri_kill = 260
-        else:
-            $ persistent.yuri_kill = 200
-        jump expression persistent.autoload
-
-    elif anticheat != persistent.anticheat:
+    if anticheat != persistent.anticheat:
         stop music
         scene black
         "The save file could not be loaded."
@@ -459,7 +324,7 @@ label after_load:
             m "You're so funny, [persistent.playername]."
         $ renpy.utter_restart()
     else:
-        if persistent.playthrough == 0 and not persistent.first_load and not config.developer:
+        if persistent.first_load and not config.developer:
             $ persistent.first_load = True
             call screen dialog("Hint: You can use the \"Skip\" button to\nfast-forward through text you've already read.", ok_action=Return())
     return
@@ -484,35 +349,8 @@ label autoload:
         main_menu = False
         _in_replay = None
 
-    if persistent.yuri_kill > 0 and persistent.autoload == "yuri_kill_2":
-        $ persistent.yuri_kill += 200
-
-
     if renpy.get_return_stack():
         $ renpy.pop_call()
-    jump expression persistent.autoload
-
-label autoload_yurikill:
-    if persistent.yuri_kill >= 1380:
-        $ persistent.yuri_kill = 1440
-    elif persistent.yuri_kill >= 1180:
-        $ persistent.yuri_kill = 1380
-    elif persistent.yuri_kill >= 1120:
-        $ persistent.yuri_kill = 1180
-    elif persistent.yuri_kill >= 920:
-        $ persistent.yuri_kill = 1120
-    elif persistent.yuri_kill >= 720:
-        $ persistent.yuri_kill = 920
-    elif persistent.yuri_kill >= 660:
-        $ persistent.yuri_kill = 720
-    elif persistent.yuri_kill >= 460:
-        $ persistent.yuri_kill = 660
-    elif persistent.yuri_kill >= 260:
-        $ persistent.yuri_kill = 460
-    elif persistent.yuri_kill >= 200:
-        $ persistent.yuri_kill = 260
-    else:
-        $ persistent.yuri_kill = 200
     jump expression persistent.autoload
 
 label before_main_menu:
@@ -520,12 +358,6 @@ label before_main_menu:
     return
 
 label quit:
-    if persistent.ghost_menu:
-        hide screen main_menu
-        scene white
-        show expression "gui/menu_art_m_ghost.png":
-            xpos -100 ypos -100 zoom 3.5
-        pause 0.01
     return
 
 label readonly:
