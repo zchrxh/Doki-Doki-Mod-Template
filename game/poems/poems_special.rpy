@@ -1,3 +1,7 @@
+# Special Poem Definitions
+
+# This script is subject to being completely reworked for simplicity and/or performance.
+
 image poem_special1 = "poem_special/poem_special1.png"
 image poem_special2 = "poem_special/poem_special2.png"
 image poem_special3 = "poem_special/poem_special3.png"

@@ -1,5 +1,7 @@
 # Yuri Character Sprites
 
+# This script is subject to being completely reworked for simplicity and/or performance.
+
 # Default Expressions for Poses
 image yuri 1 = im.Composite((960, 960), (0, 0), "yuri/1l.png", (0, 0), "yuri/1r.png", (0, 0), "yuri/a.png")
 image yuri 2 = im.Composite((960, 960), (0, 0), "yuri/1l.png", (0, 0), "yuri/2r.png", (0, 0), "yuri/a.png")

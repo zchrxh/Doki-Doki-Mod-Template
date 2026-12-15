@@ -1,5 +1,7 @@
 # Monika Character Sprites
 
+# This script is subject to being completely reworked for simplicity and/or performance.
+
 # Default Expressions for Poses
 image monika 1 = im.Composite((960, 960), (0, 0), "monika/1l.png", (0, 0), "monika/1r.png", (0, 0), "monika/a.png")
 image monika 2 = im.Composite((960, 960), (0, 0), "monika/1l.png", (0, 0), "monika/2r.png", (0, 0), "monika/a.png")

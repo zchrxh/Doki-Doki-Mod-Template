@@ -1,3 +1,7 @@
+# Fake Command Console
+
+# This script is subject to being completely reworked for simplicity and/or performance.
+
 image console_bg:
     "#333"
     topleft

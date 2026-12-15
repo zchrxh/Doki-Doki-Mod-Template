@@ -1,3 +1,7 @@
+# Screens
+
+# This script is subject to being completely reworked for simplicity and/or performance.
+
 init offset = -1
 
 style default:

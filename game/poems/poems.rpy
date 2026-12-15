@@ -1,3 +1,7 @@
+# Poem Definitions
+
+# This script is subject to being completely reworked for simplicity and/or performance.
+
 init python:
     class Poem:
         def __init__(self, author="", title="", text="", yuri_2=False, yuri_3=False):

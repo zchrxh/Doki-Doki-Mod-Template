@@ -1,3 +1,7 @@
+# CGs
+
+# This script is subject to being completely reworked for simplicity and/or performance.
+
 image y_cg2_bg:
     "images/cg/y_cg2_bg1.png"
     6.0

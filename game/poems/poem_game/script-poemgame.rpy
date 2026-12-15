@@ -1,5 +1,7 @@
 # Poem Game
 
+# This script is subject to being completely reworked for simplicity and/or performance.
+
 init python:
     
     class PoemWord:

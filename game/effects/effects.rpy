@@ -1,3 +1,7 @@
+# General Effects
+
+# This script is subject to being completely reworked for simplicity and/or performance.
+
 init python:
     def screenshot_srf():
         try: srf = renpy.display.draw.screenshot(None, False)

@@ -1,4 +1,6 @@
+# Transform Definitions
 
+# This script is subject to being completely reworked for simplicity and/or performance.
 
 transform tcommon(x=640, z=0.80):
     yanchor 1.0 subpixel True
