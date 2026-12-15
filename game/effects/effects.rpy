@@ -99,15 +99,6 @@ screen tear(number=10, offtimeMult=1, ontimeMult=1, offsetMin=0, offsetMax=50, s
     on "show" action Function(hide_windows_enabled, enabled=False)
     on "hide" action Function(hide_windows_enabled, enabled=True)
 
-image m_rectstatic:
-    RectStatic(Solid("#000"), 32, 32, 32).sm
-    pos (0, 0)
-    size (32, 32)
-image m_rectstatic2:
-    RectStatic(im.FactorScale(im.Crop("gui/logo.png", (100, 100, 128, 128)), 0.25), 2, 32, 32).sm
-image m_rectstatic3:
-    RectStatic(im.FactorScale(im.Crop("gui/menu_art_s.png", (100, 100, 64, 64)), 0.5), 2, 32, 32).sm
-
 init python:
     import math
     class RectStatic(object):
