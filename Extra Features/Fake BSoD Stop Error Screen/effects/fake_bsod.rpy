@@ -76,9 +76,6 @@ label bsod(stop_code="CRITICAL_PROCESS_DIED", file="win32k.sys", timer=0, delay=
     $ quick_menu = False
     $ config.allow_skipping = False
 
-    $ renpy.windows = False
-    $ renpy.macintosh = True
-
     if renpy.windows:
         if renpy.music.get_pos() - 0.1 < 0:
             $ renpy.music.play("<from 0 to 0.1>" + renpy.music.get_playing().split('>')[-1])
@@ -329,8 +326,8 @@ transform bsod_linux_caret_blink:
     0.5
     repeat
 
-image bsod_windows_blue = ConditionSwitch(
+image bsod_windows_bg = ConditionSwitch(
     "winbuild >= 22000", "#023d92",
     "winbuild >= 9200", "#0078d7",
-    "winbuild < 9200", "#000080"
+    "winbuild < 10586", "#000080"
 )
