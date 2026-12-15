@@ -1,7 +1,5 @@
 # Splash & Startup
 
-# This script is subject to being completely reworked for simplicity and/or performance.
-
 init python:
     # Splash Messages
 
