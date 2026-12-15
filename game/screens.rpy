@@ -65,14 +65,12 @@ style gui_text:
     color gui.interface_text_color
     size gui.interface_text_size
 
-
 style button:
     properties gui.button_properties("button")
 
 style button_text is gui_text:
     properties gui.button_text_properties("button")
     yalign 0.5
-
 
 style label_text is gui_text:
     color gui.accent_color
@@ -81,12 +79,6 @@ style label_text is gui_text:
 style prompt_text is gui_text:
     color gui.text_color
     size gui.interface_text_size
-
-
-
-
-
-
 
 style vbar:
     xsize gui.bar_size
@@ -105,18 +97,12 @@ style scrollbar:
     unscrollable "hide"
     bar_invert True
 
-
 style vscrollbar:
     xsize 18
     base_bar Frame("gui/scrollbar/vertical_poem_bar.png", tile=False)
     thumb Frame("gui/scrollbar/vertical_poem_thumb.png", left=6, top=6, tile=True)
     unscrollable "hide"
     bar_invert True
-
-
-
-
-
 
 style slider:
     ysize 18
@@ -128,30 +114,9 @@ style vslider:
     base_bar Frame("gui/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
     thumb "gui/slider/vertical_[prefix_]thumb.png"
 
-
 style frame:
     padding gui.frame_borders.padding
     background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 screen say(who, what):
     style_prefix "say"
@@ -167,13 +132,10 @@ screen say(who, what):
                 style "namebox"
                 text who id "who"
 
-
-
     if not renpy.variant("small"):
         add SideImage() xalign 0.0 yalign 1.0
 
     use quick_menu
-
 
 style window is default
 style say_label is default
@@ -182,7 +144,6 @@ style say_thought is say_dialogue
 
 style namebox is default
 style namebox_label is say_label
-
 
 style window:
     xalign 0.5
@@ -230,16 +191,6 @@ image ctc:
         easein 0.75 alpha 0.5 xoffset -5
         repeat
 
-
-
-
-
-
-
-
-
-
-
 image input_caret:
     Solid("#b59")
     size (2,25) subpixel True
@@ -261,7 +212,6 @@ screen input(prompt):
         text prompt style "input_prompt"
         input id "input"
 
-
 style input_prompt is default
 
 style input_prompt:
@@ -275,15 +225,6 @@ style input:
     xalign 0.5
     text_align 0.5
 
-
-
-
-
-
-
-
-
-
 screen choice(items, rigged=False):
     style_prefix "choice"
 
@@ -294,9 +235,7 @@ screen choice(items, rigged=False):
     if rigged:
         timer 1.0/30.0 repeat True action Function(RigMouse)
 
-
 define config.narrator_menu = True
-
 
 style choice_vbox is vbox
 style choice_button is button
@@ -424,9 +363,7 @@ screen navigation():
                 if renpy.loadable("../README.html"):
                     textbutton _("Help") action [Help("README.html"), Show(screen="dialog", message="The help file has been opened in your browser.", ok_action=Hide("dialog"))]
 
-
                 textbutton _("Quit") action Quit(confirm=not main_menu)
-
 
 style navigation_button is gui_button
 style navigation_button_text is gui_button_text
@@ -513,7 +450,6 @@ style main_menu_title:
 
 screen game_menu(title, scroll=None):
 
-
     if main_menu:
         add gui.main_menu_background
     else:
@@ -526,7 +462,6 @@ screen game_menu(title, scroll=None):
         style "game_menu_outer_frame"
 
         has hbox
-
 
         frame:
             style "game_menu_navigation_frame"
@@ -576,7 +511,6 @@ screen game_menu(title, scroll=None):
 
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
-
 
 style game_menu_outer_frame is empty
 style game_menu_navigation_frame is empty
@@ -631,20 +565,8 @@ style return_button:
     yalign 1.0
     yoffset -30
 
-
-
-
-
-
-
-
-
 screen about():
     tag menu
-
-
-
-
 
     use game_menu(_("About"), scroll="viewport"):
 
@@ -662,10 +584,7 @@ screen about():
 
             text _("Made with {a=https://github.com/zchrxh/Doki-Doki-Mod-Template}Doki Doki Mod Template{/a} 1.0.0 and {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 
-
-
 define gui.about = ""
-
 
 style about_label is gui_label
 style about_label_text is gui_label_text
@@ -674,27 +593,12 @@ style about_text is gui_text
 style about_label_text:
     size gui.label_text_size
 
-
-
-
-
-
-
-
-
-
-
 screen save():
     tag menu
-
-
     use file_slots(_("Save"))
-
 
 screen load():
     tag menu
-
-
     use file_slots(_("Load"))
 
 default persistent.deleted_saves = False
@@ -711,23 +615,16 @@ screen file_slots(title):
 
         fixed:
 
-
-
             order_reverse True
-
-
 
             button:
                 style "page_label"
 
-
                 xalign 0.5
-
 
                 input:
                     style "page_label_text"
                     value page_name_value
-
 
             grid gui.file_slot_cols gui.file_slot_rows:
                 style_prefix "slot"
@@ -765,18 +662,8 @@ screen file_slots(title):
 
                 spacing gui.page_spacing
 
-
-
-
-
-
-
-
                 for page in range(1, 10):
                     textbutton "[page]" action FilePage(page)
-
-
-
 
 style page_label is gui_label
 style page_label_text is gui_label_text
@@ -814,17 +701,8 @@ style slot_button_text:
     color "#666"
     outlines []
 
-
-
-
-
-
-
-
-
 screen preferences():
     tag menu
-
 
     if renpy.mobile:
         $ cols = 2
@@ -846,23 +724,12 @@ screen preferences():
                         label _("Display")
                         textbutton _("Window") action Preference("display", "window")
                         textbutton _("Fullscreen") action Preference("display", "fullscreen")
-                # if config.developer:
-                #     vbox:
-                #         style_prefix "radio"
-                #         label _("Rollback Side")
-                #         textbutton _("Disable") action Preference("rollback side", "disable")
-                #         textbutton _("Left") action Preference("rollback side", "left")
-                #         textbutton _("Right") action Preference("rollback side", "right")
 
                 vbox:
                     style_prefix "check"
                     label _("Skip")
                     textbutton _("Unseen Text") action Preference("skip", "toggle")
                     textbutton _("After Choices") action Preference("after choices", "toggle")
-
-
-
-
 
             null height (4 * gui.pref_spacing)
 
@@ -873,7 +740,6 @@ screen preferences():
                 vbox:
 
                     label _("Text Speed")
-
 
                     bar value FieldValue(_preferences, "text_cps", range=180, max_is_zero=False, style="slider", offset=20)
 
@@ -999,19 +865,8 @@ style slider_button_text:
 style slider_vbox:
     xsize 450
 
-
-
-
-
-
-
-
-
-
 screen history():
     tag menu
-
-
 
     predict False
 
@@ -1041,7 +896,6 @@ screen history():
 
         if not _history_list:
             label _("The dialogue history is empty.")
-
 
 style history_window is empty
 
@@ -1108,11 +962,6 @@ screen name_input(message, ok_action):
 
         input default "" value VariableInputValue("player") length 12 allow "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 
-
-
-
-
-
         hbox:
             xalign 0.5
             spacing 100
@@ -1156,7 +1005,6 @@ image confirm_glitch:
 
 screen confirm(message, yes_action, no_action):
 
-
     modal True
 
     zorder 200
@@ -1182,10 +1030,6 @@ screen confirm(message, yes_action, no_action):
 
             textbutton _("Yes") action yes_action
             textbutton _("No") action no_action
-
-
-
-
 
 style confirm_frame is gui_frame
 style confirm_prompt is gui_prompt
@@ -1213,13 +1057,6 @@ style confirm_button:
 style confirm_button_text is navigation_button_text:
     properties gui.button_text_properties("confirm_button")
 
-
-
-
-
-
-
-
 screen fake_skip_indicator():
     use skip_indicator
 
@@ -1239,8 +1076,6 @@ screen skip_indicator():
         text "▸" at delayed_blink(0.2, 1.0) style "skip_triangle"
         text "▸" at delayed_blink(0.4, 1.0) style "skip_triangle"
 
-
-
 transform delayed_blink(delay, cycle):
     alpha .5
 
@@ -1252,7 +1087,6 @@ transform delayed_blink(delay, cycle):
         linear .2 alpha 0.5
         pause (cycle - .4)
         repeat
-
 
 style skip_frame is empty
 style skip_text is gui_text
@@ -1267,17 +1101,7 @@ style skip_text:
     size gui.notify_text_size
 
 style skip_triangle:
-
-
     font "DejaVuSans.ttf"
-
-
-
-
-
-
-
-
 
 screen notify(message):
 
@@ -1289,14 +1113,12 @@ screen notify(message):
 
     timer 3.25 action Hide('notify')
 
-
 transform notify_appear:
     on show:
         alpha 0
         linear .25 alpha 1.0
     on hide:
         linear .5 alpha 0.0
-
 
 style notify_frame is empty
 style notify_text is gui_text
