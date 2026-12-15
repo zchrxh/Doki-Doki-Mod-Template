@@ -108,8 +108,7 @@ init python:
 # It's best not to touch anything here.
 init python:
 
-    if renpy.version_tuple == (8,1,1,23060707):
-        build.package("Mod", "zip", "mod renpy windows mac linux all", "DDLC Mod")
+    build.package("Mod", "zip", "mod renpy windows mac linux all", "DDLC Mod")
 
     build.archive("scripts", "mod")
 
