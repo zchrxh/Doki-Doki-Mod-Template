@@ -346,19 +346,11 @@ style choice_button_text is default:
     properties gui.button_text_properties("choice_button")
     outlines []
 
-
-
-
-
-
-
 screen quick_menu():
-
 
     zorder 100
 
     if quick_menu:
-
 
         hbox:
             style_prefix "quick"
@@ -366,26 +358,14 @@ screen quick_menu():
             xalign 0.5
             yalign 0.995
 
-
             textbutton _("History") action ShowMenu('history')
             textbutton _("Skip") action Skip()
             textbutton _("Auto") action Preference("auto-forward", "toggle")
             textbutton _("Save") action ShowMenu('save')
             textbutton _("Load") action ShowMenu('load')
-
-
             textbutton _("Settings") action ShowMenu('preferences')
 
-
-
-
-
-
-
 default quick_menu = True
-
-
-
 
 style quick_button:
     properties gui.button_properties("quick_button")
@@ -394,16 +374,6 @@ style quick_button:
 style quick_button_text:
     properties gui.button_text_properties("quick_button")
     outlines []
-
-
-
-
-
-
-
-
-
-
 
 init python:
     def FinishEnterName():

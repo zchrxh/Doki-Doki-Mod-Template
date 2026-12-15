@@ -200,7 +200,6 @@ image tos = "bg/warning.png"
 image tos2 = "bg/warning2.png"
 
 default persistent.first_run = False
-default persistent.oldversion = config.version
 
 label splashscreen:
 
@@ -228,8 +227,9 @@ label splashscreen:
         except:
             with open(config.basedir + "/game/firstrun", "wb") as f:
                 pass
+
     if not firstrun:
-        if persistent.first_run and (config.version == persistent.oldversion or persistent.autoload == "postcredits_loop"):
+        if persistent.first_run:
             $ quick_menu = False
             scene black
             menu:
@@ -251,11 +251,6 @@ label splashscreen:
                         f.write("1")
                 except:
                     renpy.jump("readonly")
-
-    if config.version != persistent.oldversion:
-        $ restore_relevant_characters()
-        $ persistent.oldversion = config.version
-        $ renpy.save_persistent()
 
     if not persistent.first_run:
         python:
