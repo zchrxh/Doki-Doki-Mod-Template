@@ -126,6 +126,7 @@ transform particle_fadeout:
     easeout 1.5 alpha 0
 
 transform menu_bg_move:
+    animation
     subpixel True
     topleft
     parallel:
