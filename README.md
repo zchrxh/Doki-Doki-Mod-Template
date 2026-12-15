@@ -6,7 +6,7 @@
 
 </div>
 
-*Doki Doki Mod Template* is, as the name implies, a template for modding *Doki Doki Literature Club* (2017).
+*Doki Doki Mod Template* is, as the name implies, a template for modding Team Salvato's *Doki Doki Literature Club* (2017).
 
 > [!WARNING]
 > This mod template is still in development and is not yet suitable for production use.
@@ -21,5 +21,5 @@
 To create a DDLC mod with this template, you will need:
 - A copy of [*Doki Doki Literature Club* from itch.io](https://ddlc.moe)
 - *Doki Doki Mod Template*, downloadable on [the Releases page](https://github.com/zchrxh/Doki-Doki-Mod-Template/releases/latest)
-- [Ren'Py 8.1.1](https://www.renpy.org/release/8.1.1) - the version of DDLC's game engine that is required for this mod template
+- [Ren'Py](https://www.renpy.org/latest.html) - DDLC's game engine
 - An IDE such as [Visual Studio Code](https://code.visualstudio.com/Download)
