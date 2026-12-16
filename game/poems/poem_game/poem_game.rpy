@@ -3,12 +3,11 @@
 init python:
     
     class PoemWord:
-        def __init__(self, word, sPoint, nPoint, yPoint, glitch=False):
+        def __init__(self, word, sPoint, nPoint, yPoint):
             self.word = word
             self.sPoint = sPoint
             self.nPoint = nPoint
             self.yPoint = yPoint
-            self.glitch = glitch
 
     POEM_DISLIKE_THRESHOLD = 29
     POEM_LIKE_THRESHOLD = 45
