@@ -1,7 +1,5 @@
 # GUI
 
-# This script is subject to being completely reworked for simplicity and/or performance.
-
 init offset = -2
 
 # This statement initializes the GUI and defines the resolution of the game.
