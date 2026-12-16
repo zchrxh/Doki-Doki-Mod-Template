@@ -55,7 +55,7 @@ screen poem(currentpoem, paper="paper"):
         draggable True
         has vbox
         null height 40
-        text "[currentpoem.title]\n\n[currentpoem.text]" style expression currentpoem.author + "_text"
+        text "[currentpoem.title]\n\n[currentpoem.text]" style "[currentpoem.author]_text"
         null height 100
     vbar value YScrollValue(viewport="vp") style "poem_vbar"
 
