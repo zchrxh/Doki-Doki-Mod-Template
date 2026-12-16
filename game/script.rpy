@@ -39,15 +39,6 @@ label start:
 
 
 
-
-
-
-
-
-
-
-
-
     return # Make sure to end your game with "return"!
 
     # Below is DDLC's original flowchart, which you can use
