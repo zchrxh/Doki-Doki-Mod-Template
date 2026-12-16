@@ -1,5 +1,15 @@
 # Poem Game
 
+# To start the poem game, use:
+# call poem
+# 
+# If you'd like to skip the transition between the previous scene and the poem game, use:
+# call poem(transition=False)
+# 
+# The results are currently not passed beyond the poem game as each mod may
+# utilise them in different ways or methods, so you may need to program
+# in your own way to retrieve and use the results.
+
 init python:
     
     class PoemWord:
@@ -8,9 +18,6 @@ init python:
             self.sPoint = sPoint
             self.nPoint = nPoint
             self.yPoint = yPoint
-
-    POEM_DISLIKE_THRESHOLD = 29
-    POEM_LIKE_THRESHOLD = 45
 
     full_wordlist = []
     with renpy.file('poems/poem_game/poemwords.txt') as wordfile:
@@ -192,6 +199,7 @@ label poem(transition=True):
         natsukiZoom = 1
         yuriZoom = 1
 
+        # TODO: Using ui.text, ui.vbox, and ui.textbutton is outdated. Find a way to modernize it.
         while True:
             ystart = 160
             pstring = str(progress)
