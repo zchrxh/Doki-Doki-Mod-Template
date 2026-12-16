@@ -31,3 +31,4 @@ There is no shortage of resources that are at your disposal for creating your mo
 - [Doki Doki Modding Club (Discord server)](https://discord.com/invite/VgANxgNtR4)
 - [r/DDLCMods Community Drive](https://drive.google.com/drive/folders/1yTohcOnGV6Kw6Lru1cITWt-zwRoGSCm_)
 - [Ren'Py Documentation](https://www.renpy.org/doc/html/index.html)
+- [DDLC Source Code (reference)](https://github.com/zchrxh/DDLC)
