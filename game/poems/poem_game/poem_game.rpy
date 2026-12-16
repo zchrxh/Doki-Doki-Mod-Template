@@ -9,6 +9,8 @@
 # The results are currently not passed beyond the poem game as each mod may
 # utilise them in different ways or methods, so you may need to program
 # in your own way to retrieve and use the results.
+# 
+# TODO: Add poem game results retrieval
 
 init python:
     
