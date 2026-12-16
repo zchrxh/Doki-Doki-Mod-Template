@@ -250,6 +250,7 @@ image bg eyes_move:
         choice:
             xoffset 0
         repeat
+
 image bg eyes:
     "images/bg/eyes.png"
 
