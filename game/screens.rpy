@@ -4,6 +4,7 @@
 
 init offset = -1
 
+# The default text style for all text in the game.
 style default:
     font gui.default_font
     size gui.text_size
@@ -12,9 +13,15 @@ style default:
     line_overlap_split 1
     line_spacing 1
 
+# This is the dialog style that Monika uses in act 3.
+# It's exactly the same as normal, but she speaks slower,
+# regardless of the player's text speed settings.
 style default_monika is normal:
     slow_cps 30
 
+# This is the glitched dialog style with big black outlines,
+# that is used in act 2. To switch to this style, use:
+# $ style.say_dialogue = style.edited
 style edited is default:
     font "gui/font/VerilySerifMono.otf"
     kerning 8
@@ -26,6 +33,9 @@ style edited is default:
     text_align gui.text_xalign
     layout ("subtitle" if gui.text_xalign else "tex")
 
+# The default text style for dialog.
+# To switch to this style, use:
+# $ style.say_dialogue = style.normal
 style normal is default:
     xpos gui.text_xpos
     xanchor gui.text_xalign
@@ -43,6 +53,7 @@ style hyperlink_text:
     hover_color gui.hover_color
     hover_underline True
 
+# This style is for the splash message text.
 style splash_text:
     size 24
     color "#000"
@@ -50,6 +61,7 @@ style splash_text:
     text_align 0.5
     outlines []
 
+# This style is for the poem game text.
 style poemgame_text:
     yalign 0.5
     font "gui/font/Halogen.ttf"
@@ -118,6 +130,7 @@ style frame:
     padding gui.frame_borders.padding
     background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
 
+# This screen handles the dialog textbox.
 screen say(who, what):
     style_prefix "say"
 
@@ -138,6 +151,7 @@ screen say(who, what):
     use quick_menu
 
 style window is default
+
 style say_label is default
 style say_dialogue is default
 style say_thought is say_dialogue
@@ -145,6 +159,9 @@ style say_thought is say_dialogue
 style namebox is default
 style namebox_label is say_label
 
+# This is the default dialog textbox image.
+# If you'd like to change the image, modify:
+# background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
 style window:
     xalign 0.5
     xfill True
@@ -153,9 +170,13 @@ style window:
 
     background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
 
+# This is the dialog textbox image that Monika uses after
+# she gets deleted in act 3 and the game is corrupted.
+# It's been left here in case you are wanting to use it.
 style window_monika is window:
     background Image("gui/textbox_monika.png", xalign=0.5, yalign=1.0)
 
+# This is the namebox image that show's the speaking-character's name.
 style namebox:
     xpos gui.name_xpos
     xanchor gui.name_xalign
@@ -225,7 +246,10 @@ style input:
     xalign 0.5
     text_align 0.5
 
-screen choice(items, rigged=False):
+# This screen is for the choice menu.
+# Team Salvato has added the functionality to
+# rig the mouse, as seen at the end of act 2.
+screen choice(items, rigged=False, rig_x=0, rig_y=0):
     style_prefix "choice"
 
     vbox:
@@ -233,7 +257,7 @@ screen choice(items, rigged=False):
             textbutton i.caption action i.action
 
     if rigged:
-        timer 1.0/30.0 repeat True action Function(RigMouse)
+        timer 1.0/30.0 repeat True action Function(RigMouse, rig_x, rig_y)
 
 define config.narrator_menu = True
 
@@ -285,6 +309,8 @@ style choice_button_text is default:
     properties gui.button_text_properties("choice_button")
     outlines []
 
+# This screen defines the buttons that
+# appear at the bottom of the textbox.
 screen quick_menu():
 
     zorder 100
@@ -304,6 +330,12 @@ screen quick_menu():
             textbutton _("Load") action ShowMenu('load')
             textbutton _("Settings") action ShowMenu('preferences')
 
+# This variable determines whether or not the buttons at the bottom
+# of the textbox should appear, and if the player should be able
+# to access the pause menu or not by pressing Escape.
+# 
+# To disallow access to the pause menu, use:
+# $ quick_menu = False
 default quick_menu = True
 
 style quick_button:
@@ -314,6 +346,12 @@ style quick_button_text:
     properties gui.button_text_properties("quick_button")
     outlines []
 
+# This function defines what to do when the player is finished
+# entering their name upon pressing New Game for the first time.
+# 
+# Usually there's no reason to modify this, unless you want
+# something specific to happen instead of just starting the
+# game normally.
 init python:
     def FinishEnterName():
         if not player: return
@@ -322,6 +360,7 @@ init python:
         renpy.hide_screen("name_input")
         renpy.jump_out_of_context("start")
 
+# This screen shows the buttons on the left for the main menu and pause menu.
 screen navigation():
 
     vbox:
@@ -382,6 +421,9 @@ style navigation_button_text:
     hover_outlines [(4, "#fac", 0, 0), (2, "#fac", 2, 2)]
     insensitive_outlines [(4, "#fce", 0, 0), (2, "#fce", 2, 2)]
 
+# This screen is for the main menu, specifically the
+# part of the menu that shows the menu art of the girls,
+# the game's logo, and the name of the mod (if shown).
 screen main_menu():
     tag menu
 
@@ -403,6 +445,8 @@ screen main_menu():
     add "menu_logo"
     add "menu_particles"
 
+    # This shows the name of your mod.
+    # If you'd like to hide it, set gui.show_name to False in options.rpy.
     if gui.show_name:
         vbox:
             if config.name:
@@ -448,6 +492,8 @@ style main_menu_text:
 style main_menu_title:
     size gui.title_text_size
 
+# This screen defines a basic template for all other pause menu screens,
+# including the save, load, history, and settings menus.
 screen game_menu(title, scroll=None):
 
     if main_menu:
@@ -565,6 +611,8 @@ style return_button:
     yalign 1.0
     yoffset -30
 
+# An unused about screen. You can reimplement it
+# by adding a button to the navigation screen.
 screen about():
     tag menu
 
@@ -582,9 +630,7 @@ screen about():
             if gui.about:
                 text "[gui.about!t]\n"
 
-            text _("Made with {a=https://github.com/zchrxh/Doki-Doki-Mod-Template}Doki Doki Mod Template{/a} 1.0.0 and {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
-
-define gui.about = ""
+            text _("Made with {a=https://github.com/zchrxh/Doki-Doki-Mod-Template}Doki Doki Mod Template{/a} and {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 
 style about_label is gui_label
 style about_label_text is gui_label_text
@@ -601,12 +647,18 @@ screen load():
     tag menu
     use file_slots(_("Load"))
 
-default persistent.deleted_saves = False
-
+# A modified of the FileAction function.
+# 
+# DDLC used this when the player attempts to load a save from
+# act 1 after witnessing Sayori's death scene, showing a message
+# that 'sayori.chr' is corrupted, as well as when trying to save
+# during act 3, where Monika will tell you there's no point in
+# saving anymore because she isn't going anywhere.
 init python:
     def FileActionMod(name, page=None, **kwargs):
         return FileAction(name)
 
+# This screen is the base for the save and load menus.
 screen file_slots(title):
 
     default page_name_value = FilePageNameInputValue()
@@ -701,6 +753,7 @@ style slot_button_text:
     color "#666"
     outlines []
 
+# This screen is for managing the game's settings.
 screen preferences():
     tag menu
 
@@ -865,6 +918,9 @@ style slider_button_text:
 style slider_vbox:
     xsize 450
 
+# This screen shows the dialog history.
+# To remove the most recent line of dialog from the history, use:
+# $ _history_list.pop()
 screen history():
     tag menu
 
@@ -937,8 +993,9 @@ style history_label:
 style history_label_text:
     xalign 0.5
 
+# This screen is for inputting the player's name
+# upon starting a new game for the first time.
 screen name_input(message, ok_action):
-
 
     modal True
 
@@ -968,6 +1025,8 @@ screen name_input(message, ok_action):
 
             textbutton _("OK") action ok_action
 
+# This screen is for showing a popup message.
+# Infamously known for showing the 'Just Monika.' message.
 screen dialog(message, ok_action):
 
 
@@ -996,6 +1055,10 @@ screen dialog(message, ok_action):
 
             textbutton _("OK") action ok_action
 
+# A glitched popup message background, with a flashing Sayori face.
+# It was originally used in an older version of DDLC, which would be
+# shown when trying to quit the game during Sayori's death scene,
+# however it's functionality has since been removed.
 image confirm_glitch:
     "gui/overlay/confirm_glitch.png"
     pause 0.02
@@ -1003,6 +1066,7 @@ image confirm_glitch:
     pause 0.02
     repeat
 
+# A confirmation popup message, giving the player a Yes/No option.
 screen confirm(message, yes_action, no_action):
 
     modal True
