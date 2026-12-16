@@ -17,12 +17,12 @@ define base = Character(kind=ctc, what_prefix="\"", what_suffix="\"", dynamic=Tr
 # To define a new character, use this as a template:
 # define chr = Character("chr_name", base, image="my_character")
 # default chr_name = "My Character"
-define narrator = Character(kind=ctc)
-define mc = Character("player", base)
-define s = Character("s_name", base, image="sayori")
-define m = Character("m_name", base, image="monika")
-define n = Character("n_name", base, image="natsuki")
-define y = Character("y_name", base, image="yuri")
+define narrator = Character(kind=ctc)                   # The narrator
+define mc = Character("player", base)                   # MC
+define s = Character("s_name", base, image="sayori")    # Sayori
+define n = Character("n_name", base, image="natsuki")   # Natsuki
+define y = Character("y_name", base, image="yuri")      # Yuri
+define m = Character("m_name", base, image="monika")    # Monika
 
 # Default Character Names
 # You can dynamically change each character's name with:
