@@ -1,7 +1,5 @@
 # Screens
 
-# This script is subject to being completely reworked for simplicity and/or performance.
-
 init offset = -1
 
 # The default text style for all text in the game.
