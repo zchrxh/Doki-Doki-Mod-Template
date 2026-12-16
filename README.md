@@ -8,9 +8,6 @@
 
 *Doki Doki Mod Template* is, as the name implies, a template for modding Team Salvato's *Doki Doki Literature Club* (2017).
 
-> [!WARNING]
-> This mod template is still in development and is not yet suitable for production use.
-
 > [!IMPORTANT]
 > While Doki Doki Mod Template can be used by anyone of any coding skill level, it's developed in a way that attempts to be faithful to DDLC's original code. This means that it may not be as beginner-friendly as other mod templates.
 
