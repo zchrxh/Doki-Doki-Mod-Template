@@ -1,7 +1,7 @@
 # Credits
 
 ### Creator
-[zchrxh](https://github.com/zchrxh)
+[zokudev](https://github.com/zokudev)
 
 ### Special Thanks
 [DDLC Modding Community](https://reddit.com/r/DDLCMods)\
