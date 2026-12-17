@@ -285,7 +285,7 @@ label splashscreen:
                         renpy.persistent.should_save_persistent = False
                         renpy.utter_restart()
                 "No, continue where I left off.":
-                    $ restore_relevant_characters()
+                    pass
 
         # Attempt to create the 'firstrun' file.
         # If the file can't be written, jumps to the read-only warning label.
