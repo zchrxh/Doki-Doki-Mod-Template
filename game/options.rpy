@@ -135,8 +135,7 @@ init python:
     build.classify('.gitignore', None)
     build.classify('README.md', None)
     build.classify('LICENSE', None)
-    build.classify('Extra Features/', None)
-    build.classify('Original DDLC Scripts/', None)
+    build.classify('CREDITS.md', None)
 
     build.classify("game/**", "scripts")
     build.classify("README.html", "mod all")
