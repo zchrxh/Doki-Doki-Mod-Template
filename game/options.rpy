@@ -9,7 +9,7 @@ define config.name = "Doki Doki Mod Template!"
 define gui.show_name = True
 
 # The version of your mod. This must be a string, not an integer.
-define config.version = "1.0.0"
+define config.version = "1.0.1"
 
 # An about description of your game. If you do not
 # provide a description, the about screen will be hidden.
